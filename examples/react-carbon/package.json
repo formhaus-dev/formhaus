@@ -8,22 +8,22 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@carbon/icons-react": "^11.91.0",
-    "@carbon/react": "^1.119.0",
-    "@formhaus/core": "^1.7.0",
-    "@formhaus/react": "^1.7.0",
+    "@carbon/icons-react": "^11.93.0",
+    "@carbon/react": "^1.122.1",
+    "@formhaus/core": "^1.12.1",
+    "@formhaus/react": "^1.12.1",
     "@ibm/plex-mono": "2.5.0",
     "@ibm/plex-sans": "1.1.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0"
   },
   "devDependencies": {
-    "@types/node": "^26.6.5",
-    "@types/react": "^19.0.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.0.0",
-    "@vitejs/plugin-react": "^6.1.2",
-    "sass": "^1.106.1",
+    "@vitejs/plugin-react": "^6.3.1",
+    "sass": "^1.109.0",
     "typescript": "~6.0.2",
-    "vite": "^8.3.5"
+    "vite": "^8.4.2"
   }
 }
