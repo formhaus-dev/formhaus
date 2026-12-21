@@ -1,5 +1,7 @@
 # @formhaus/mcp
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-formhaus-dev-formhaus-a1e27ddf/badge.svg)](https://www.tensorblock.co/mcp/servers/github-formhaus-dev-formhaus-a1e27ddf)
+
 [![formhaus-dev/formhaus MCP server](https://glama.ai/mcp/servers/ignsm/formhaus/badges/score.svg)](https://glama.ai/mcp/servers/ignsm/formhaus)
 
 MCP server that lets AI agents check [Formhaus](https://github.com/formhaus-dev/formhaus) form definitions against the real `@formhaus/core` engine. Runs over stdio. Requires Node 22.12 or later. The checks need no account or key.
