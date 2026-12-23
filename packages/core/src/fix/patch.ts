@@ -1,9 +1,7 @@
 import { hasOwn } from '../visibility/nodes';
 
 export type PatchOperation =
-  | { op: 'add' | 'replace'; path: string; value: unknown }
-  | { op: 'remove'; path: string }
-  | { op: 'move'; from: string; path: string };
+  { op: 'add' | 'replace'; path: string; value: unknown } | { op: 'remove'; path: string } | { op: 'move'; from: string; path: string };
 
 type Container = Record<string, unknown> | unknown[];
 

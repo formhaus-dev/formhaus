@@ -39,8 +39,7 @@ export function formatText(template: string, params: Record<string, unknown>): s
 }
 
 type TextSource<K extends string> =
-  | Partial<Record<K, string>>
-  | ((key: K, params: MessageParams, ...context: never[]) => string | undefined);
+  Partial<Record<K, string>> | ((key: K, params: MessageParams, ...context: never[]) => string | undefined);
 
 export function firstText<K extends string>(
   key: K,

@@ -99,8 +99,7 @@ type AnyComponentProps = FieldComponentProps &
 type ComponentClasses<P> = P extends unknown ? ComponentClass<P> : never;
 
 type AnyComponent =
-  | FunctionComponent<AnyComponentProps>
-  | ComponentClasses<FieldComponentProps | NodeComponentProps[keyof NodeComponentProps]>;
+  FunctionComponent<AnyComponentProps> | ComponentClasses<FieldComponentProps | NodeComponentProps[keyof NodeComponentProps]>;
 
 export type FieldComponentMap = {
   [K in FieldType | keyof NodeComponentProps]?: K extends keyof NodeComponentProps
