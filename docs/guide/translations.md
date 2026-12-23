@@ -20,7 +20,7 @@ import { useTranslation } from 'react-i18next';
 
 const { t, i18n } = useTranslation('forms');
 const text = (prefix: string) => (code: string, params: Record<string, unknown>) =>
-  i18n.exists(`${prefix}.${code}`) ? t(`${prefix}.${code}`, params) : undefined;
+  i18n.exists(`${prefix}.${code}`, { ns: 'forms' }) ? t(`${prefix}.${code}`, params) : undefined;
 
 <FormRenderer definition={definition} messages={text('errors')} labels={text('labels')} onSubmit={save} />
 ```
