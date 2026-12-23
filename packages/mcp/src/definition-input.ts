@@ -9,8 +9,7 @@ export const definitionInput = z
 const MAX_DEFINITION_SIZE = 256 * 1024;
 
 export type ParsedDefinition =
-  | { ok: true; value: Record<string, unknown> }
-  | { ok: false; code: 'invalid-json' | 'too-large'; error: string };
+  { ok: true; value: Record<string, unknown> } | { ok: false; code: 'invalid-json' | 'too-large'; error: string };
 
 const invalid = (error: string): ParsedDefinition => ({ ok: false, code: 'invalid-json', error });
 

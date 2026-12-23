@@ -9,12 +9,10 @@ export interface Problem {
 }
 
 export type Request =
-  | { type: 'run'; code: string }
-  | { type: 'validate'; id: number; values: Record<string, unknown>; context: ValidateContext };
+  { type: 'run'; code: string } | { type: 'validate'; id: number; values: Record<string, unknown>; context: ValidateContext };
 
 export type Reply =
-  | { type: 'loaded'; problem?: Problem }
-  | { type: 'result'; id: number; errors?: Record<string, string>; problem?: Problem };
+  { type: 'loaded'; problem?: Problem } | { type: 'result'; id: number; errors?: Record<string, string>; problem?: Problem };
 
 const header = 2;
 

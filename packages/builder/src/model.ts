@@ -17,15 +17,7 @@ export const QUESTION_TYPES = [
 
 export type QuestionType = (typeof QUESTION_TYPES)[number]['type'];
 export type IconName =
-  | (typeof QUESTION_TYPES)[number]['icon']
-  | 'file'
-  | 'split'
-  | 'x'
-  | 'plus'
-  | 'trash'
-  | 'asterisk'
-  | 'arrow-up'
-  | 'arrow-down';
+  (typeof QUESTION_TYPES)[number]['icon'] | 'file' | 'split' | 'x' | 'plus' | 'trash' | 'asterisk' | 'arrow-up' | 'arrow-down';
 export interface MenuItem {
   id: string;
   label: string;
