@@ -28,7 +28,7 @@ updates:
         patterns: ["*"]
         update-types: [minor, patch]
   - package-ecosystem: npm
-    directories: ["/examples/*"]
+    directories: ["/examples/*", "/examples/cloud-waitlist/react"]
     schedule:
       interval: weekly
     cooldown:
