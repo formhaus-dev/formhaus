@@ -47,7 +47,7 @@
     "@formhaus/core": "workspace:*",
     "@radix-ui/react-radio-group": "^1.5.4",
     "@testing-library/react": "^16.3.3",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "i18next": "^27.1.2",
     "jsdom": "^29.0.2",
