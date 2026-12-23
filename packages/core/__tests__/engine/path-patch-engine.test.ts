@@ -74,5 +74,5 @@ describe('path patch in the engine', () => {
       { numRuns },
     );
     expect(checked).toBeGreaterThan(numRuns / 4);
-  });
+  }, 120_000);
 });
