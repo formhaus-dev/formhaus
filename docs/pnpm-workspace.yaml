@@ -8,5 +8,7 @@ strictDepBuilds: true
 allowBuilds:
   esbuild: true
 trustPolicy: no-downgrade
-trustPolicyExclude:
-  - vite@5.4.21
+overrides:
+  vitepress>vite: ^6.4.6
+  '@vitejs/plugin-vue>vite': ^6.4.6
+  minimatch@>=7 <11.0.8: ^11.0.8
