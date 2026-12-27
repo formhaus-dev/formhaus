@@ -12,11 +12,11 @@
     "@formhaus/core": "^1.12.1",
     "@formhaus/vue": "^1.12.1",
     "nuxt": "^4.7.1",
-    "vue": "^3.5.47",
-    "vue-router": "^5.7.1"
+    "vue": "^3.5.48",
+    "vue-router": "^5.7.6"
   },
   "devDependencies": {
     "typescript": "^5.9.0",
-    "vue-tsc": "^3.4.1"
+    "vue-tsc": "^3.4.3"
   }
 }
