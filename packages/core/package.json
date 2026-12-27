@@ -99,7 +99,7 @@
   },
   "devDependencies": {
     "ajv": "^8.20.0",
-    "arktype": "^2.2.9",
+    "arktype": "^3.0.11",
     "fast-check": "^4.11.0",
     "style-dictionary": "5.8.0",
     "ts-json-schema-generator": "^2.10.0",
