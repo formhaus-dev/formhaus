@@ -21,7 +21,7 @@ function optionStates(context: FieldContext): OptionStates {
   const { value, readOnly } = context;
   const selected = Array.isArray(value) ? new Set<unknown>(value) : undefined;
   const checked = (option: FieldOption): boolean => (selected ? selected.has(option.value) : optionChecked(value, option));
-  const locked = (option: FieldOption): boolean => option.disabled === true || (readOnly && !checked(option));
+  const locked = (option: FieldOption): boolean => !checked(option) && (option.disabled === true || readOnly);
   return { checked, locked, firstOpen: optionsOf(context).findIndex((option) => !locked(option)) };
 }
 
