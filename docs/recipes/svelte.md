@@ -40,6 +40,7 @@ npm install @formhaus/core
       fields: engine.visibleFields,
       values: { ...engine.values },
       errors: { ...engine.errors },
+      formErrors: [...engine.topLevelErrors],
       busy: engine.stepValidating || engine.submitting,
       first: engine.isFirstStep,
       last: engine.isLastStep,
@@ -98,6 +99,8 @@ npm install @formhaus/core
     </div>
   {/each}
 
+  {#each view.formErrors as message}<p role="alert">{message}</p>{/each}
+
   {#if !view.first && view.step?.back !== false}
     <button type="button" disabled={view.busy} onclick={() => engine.back()}>{view.step?.back?.label ?? 'Back'}</button>
   {/if}
@@ -110,16 +113,23 @@ npm install @formhaus/core
 
 ```svelte
 <script lang="ts">
-  import { parseDefinition } from '@formhaus/core';
+  import { parseDefinition, type SubmitResult } from '@formhaus/core';
   import FormhausForm from './FormhausForm.svelte';
   import json from './project-inquiry.json';
 
   const definition = parseDefinition(json);
   let sent = $state<Record<string, unknown> | null>(null);
 
-  async function submit(values: Record<string, unknown>, skippedSteps?: string[]) {
-    await fetch('/api/inquiry', { method: 'POST', body: JSON.stringify({ values, skippedSteps }) });
+  async function submit(values: Record<string, unknown>, skippedSteps: string[]): Promise<SubmitResult> {
+    const response = await fetch('/api/inquiry', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ values, skippedSteps }),
+    });
+    if (response.status === 422) return { ok: false, errors: (await response.json()).errors };
+    if (!response.ok) return { ok: false, formErrors: ['Could not send the form'] };
     sent = values;
+    return { ok: true };
   }
 </script>
 
@@ -134,6 +144,7 @@ npm install @formhaus/core
 
 - `engine.subscribe()` returns the unsubscribe function, so `$effect` cleans it up.
 - `next()` validates the current step and follows `routes`. `submit(onsubmit)` validates every visible step and calls `onsubmit(values, skippedSteps)`.
+- A submit result of `{ ok: false }` fills `engine.errors` from `errors` and `engine.topLevelErrors` from `formErrors`.
 - `skip(onsubmit)` skips a step with `skip`, and submits when it is the last step.
 - `stepValidating` and `submitting` are `true` while navigation or the submit handler runs; the buttons are disabled then.
 - `number` fields store a number, or `''` when empty. Checkbox and switch store booleans.
