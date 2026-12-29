@@ -69,6 +69,19 @@ describe('sameOptions', () => {
     expect(sameOptions(options, [{ value: 'a', label: 'A', image: 'a.jpg' }])).toBe(true);
     expect(sameOptions(options, [{ value: 'a', label: 'A', image: 'b.jpg' }])).toBe(false);
   });
+
+  it.each([
+    { disabled: true },
+    { disabled: [{ field: 'seats', gt: 5 }] },
+    { description: 'Up to 5 seats' },
+    { exclusive: true },
+    { pinned: true },
+    { i18n: { label: { de: 'B' } } },
+  ])('sees a change of %j', (change) => {
+    const options = [{ value: 'a', label: 'A' }];
+    expect(sameOptions(options, [{ value: 'a', label: 'A', ...change }])).toBe(false);
+    expect(sameOptions([{ value: 'a', label: 'A', ...change }], [{ value: 'a', label: 'A', ...structuredClone(change) }])).toBe(true);
+  });
 });
 
 describe('question type checks', () => {

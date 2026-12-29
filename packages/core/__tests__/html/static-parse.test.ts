@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { FormDefinition } from '../../src';
 import { parseFormData } from '../../src/html';
+import { validateSubmission } from '../../src/server';
 import { form } from './fixtures';
 
 const definition = form([
@@ -64,6 +65,17 @@ describe('parseFormData', () => {
     expect(parseFormData(loaded, { c: ['Germany', 'France'] }, { options: { c: [{ value: 'de', label: 'Germany' }] } })).toEqual({
       c: 'de',
     });
+  });
+});
+
+describe('line breaks', () => {
+  it('reads posted line breaks as one character each', () => {
+    expect(parseFormData(definition, { note: 'ab\r\ncd\ref\ngh' }).note).toBe('ab\ncd\nef\ngh');
+  });
+
+  it('accepts text that fits maxLength in the browser', () => {
+    const limited = form([{ key: 'note', type: 'textarea', label: 'Note', validation: { maxLength: 5 } }]);
+    expect(validateSubmission(limited, parseFormData(limited, { note: 'ab\r\ncd' })).errors).toEqual({});
   });
 });
 
