@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it, vi } from 'vitest';
 import { FormEngine } from '../../src/engine';
 import { checkDefinition } from '../../src/definition-validation';

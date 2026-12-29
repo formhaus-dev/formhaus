@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import type { FormDefinition, FormNode, FormStep, ShowCondition } from '../../src';
 
 const keys = ['a', 'b', 'c', 'd', 'e', 'f', 'g'];
