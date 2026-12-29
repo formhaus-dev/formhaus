@@ -21,9 +21,10 @@ function collect(data: unknown): Map<string, string[]> {
   const fields = new Map<string, string[]>();
   const add = (name: string, value: unknown) => {
     if (typeof value !== 'string') return;
+    const text = value.replace(/\r\n?/g, '\n');
     const list = fields.get(name);
-    if (!list) fields.set(name, [value]);
-    else if (list.length < MAX_REPEATS) list.push(value);
+    if (!list) fields.set(name, [text]);
+    else if (list.length < MAX_REPEATS) list.push(text);
   };
   if (!Array.isArray(data) && typeof (data as FieldEntries | null)?.entries === 'function') {
     for (const [name, value] of (data as FieldEntries).entries()) add(String(name), value);
