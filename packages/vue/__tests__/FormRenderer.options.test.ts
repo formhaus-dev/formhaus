@@ -24,6 +24,17 @@ const definition: FormDefinition = {
   ],
 };
 
+const reloaded: FormDefinition = {
+  formatVersion: '1.8',
+  id: 'reloaded-options',
+  title: 'Reloaded options',
+  submit: { label: 'Submit' },
+  fields: [
+    { key: 'seats', type: 'text', label: 'Seats' },
+    { key: 'plan', type: 'radio', label: 'Plan', optionsFrom: 'plans', optionsDependsOn: ['seats'] },
+  ],
+};
+
 describe('FormRenderer dynamic options', () => {
   it('ignores an older provider response', async () => {
     const pending: PendingOptions[] = [];
@@ -49,5 +60,17 @@ describe('FormRenderer dynamic options', () => {
 
     await waitFor(() => expect(screen.queryByText('New York')).toBeNull());
     expect(screen.getByText('Tokyo')).toBeDefined();
+  });
+
+  it('shows a reload that changes only disabled and description', async () => {
+    const plans = ({ seats }: Record<string, unknown>): FieldOption[] => [
+      { value: 'starter', label: 'Starter', disabled: seats === '9', description: `Seats: ${seats ?? 'any'}` },
+    ];
+    render(FormRenderer, { props: { definition: reloaded, optionsProviders: { plans } } });
+    const radio = () => screen.getByRole('radio', { name: 'Starter' }) as HTMLInputElement;
+    await waitFor(() => expect(radio().disabled).toBe(false));
+    await fireEvent.update(screen.getByRole('textbox', { name: 'Seats' }), '9');
+    await waitFor(() => expect(radio().disabled).toBe(true));
+    expect(screen.getByText('Seats: 9')).toBeDefined();
   });
 });

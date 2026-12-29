@@ -1,6 +1,7 @@
 import type { FormEngine } from '../engine';
 import type { EngineInternals } from '../engine/runtime-internals';
 import type { FieldOption, FormField } from '../types';
+import { sameValue } from '../validation/same-value';
 import { isGroup, optionKey } from '../visibility/nodes';
 
 export type OptionsProvider = (values: Record<string, unknown>) => FieldOption[] | Promise<FieldOption[]>;
@@ -54,12 +55,7 @@ export function providedOptions(
   );
 }
 
-export function sameOptions(previous: FieldOption[] | undefined, next: FieldOption[]): boolean {
-  return (
-    previous?.length === next.length &&
-    previous.every((option, index) => (['value', 'label', 'image'] as const).every((key) => option[key] === next[index][key]))
-  );
-}
+export const sameOptions = (previous: FieldOption[] | undefined, next: FieldOption[]): boolean => sameValue(previous, next);
 
 export function loadOptions(
   key: string,
