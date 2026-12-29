@@ -100,10 +100,8 @@ Don't edit per-package `CHANGELOG.md` files by hand — they're generated.
 
 ### Schema improvements (non-urgent)
 
-- **`disabled` on fields** — currently only action buttons support `disabled`. Sometimes you need to show a field but block input.
-- **`readonly`** — useful for review/preview mode where the form is visible but not editable.
+- **`disabled` on fields** — currently only action buttons and options support `disabled`. Sometimes you need to show a field but block input.
 - **Multiple validators per field** — right now it's `"validator": "checkFormat"`. An array like `["checkFormat", "checkUnique"]` would be more flexible.
-- **Field groups / sections** — if a single step has 15 fields, you want to visually break them into blocks without going multi-step.
 
 ## Site analytics events
 
