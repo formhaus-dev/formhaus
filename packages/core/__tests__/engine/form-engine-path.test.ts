@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { createActivePath } from '../../src/engine/step-routes';
 import { indexDefinition } from '../../src/engine/visibility-index';

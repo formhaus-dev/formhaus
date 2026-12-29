@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { it } from 'vitest';
 import { FormEngine } from '../../src/engine';
 import { validateFieldValue, validateStep } from '../../src/validation';

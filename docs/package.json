@@ -18,7 +18,7 @@
     "@formhaus/core": "^1.12.1",
     "@formhaus/vue": "^1.12.1",
     "@lezer/highlight": "1.2.5",
-    "arktype": "^2.2.9",
+    "arktype": "^3.0.11",
     "esbuild": "0.28.2",
     "sucrase": "^3.35.1",
     "valibot": "^1.6.0",

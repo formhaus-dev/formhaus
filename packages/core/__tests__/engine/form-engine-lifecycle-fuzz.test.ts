@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { it } from 'vitest';
 import { commandArbitrary, fuzzCases, initialValues } from './lifecycle-fuzz.fixtures';
 import { runFuzz } from './lifecycle-fuzz.harness';
