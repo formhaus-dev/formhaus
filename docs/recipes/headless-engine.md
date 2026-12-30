@@ -33,6 +33,8 @@ import definition from './newsletter.json';
 const engine = new FormEngine(definition);
 const form = document.getElementById('newsletter');
 const errorNodes = new Map();
+const formError = document.createElement('p');
+formError.setAttribute('role', 'alert');
 
 function control(field) {
   if (field.type === 'select') {
@@ -64,13 +66,14 @@ function row(field) {
 
 function showErrors() {
   for (const [key, node] of errorNodes) node.textContent = engine.errors[key] ?? '';
+  formError.textContent = engine.topLevelErrors.join(' ');
 }
 
 function render() {
   errorNodes.clear();
   const submit = document.createElement('button');
   submit.textContent = definition.submit.label;
-  form.replaceChildren(...engine.visibleFields.map(row), submit);
+  form.replaceChildren(...engine.visibleFields.map(row), formError, submit);
   showErrors();
 }
 
@@ -81,7 +84,9 @@ render();
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
   await engine.submit(async (values) => {
-    await fetch('/api/subscribe', { method: 'POST', body: JSON.stringify(values) });
+    const response = await fetch('/api/subscribe', { method: 'POST', body: JSON.stringify(values) });
+    if (!response.ok) return { ok: false, formErrors: ['Could not send the form'] };
+    return { ok: true };
   });
 });
 ```
