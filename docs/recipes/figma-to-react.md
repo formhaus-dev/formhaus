@@ -49,7 +49,9 @@ export function CreateAccount() {
     <FormRenderer
       definition={definition}
       onSubmit={async (values) => {
-        await fetch('/api/accounts', { method: 'POST', body: JSON.stringify(values) });
+        const response = await fetch('/api/accounts', { method: 'POST', body: JSON.stringify(values) });
+        if (!response.ok) return { ok: false, formErrors: ['Could not send the form'] };
+        return { ok: true };
       }}
     />
   );

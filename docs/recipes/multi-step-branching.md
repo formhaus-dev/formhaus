@@ -32,7 +32,9 @@ export function ProjectInquiry() {
       definition={definition}
       onAfterStepChange={({ toStepId }) => console.log(toStepId)}
       onSubmit={async (values) => {
-        await fetch('/api/inquiries', { method: 'POST', body: JSON.stringify(values) });
+        const response = await fetch('/api/inquiries', { method: 'POST', body: JSON.stringify(values) });
+        if (!response.ok) return { ok: false, formErrors: ['Could not send the form'] };
+        return { ok: true };
       }}
     />
   );
@@ -50,7 +52,9 @@ import inquiry from './project-inquiry.json';
 const definition = parseDefinition(inquiry);
 
 async function save(values: Record<string, unknown>) {
-  await fetch('/api/inquiries', { method: 'POST', body: JSON.stringify(values) });
+  const response = await fetch('/api/inquiries', { method: 'POST', body: JSON.stringify(values) });
+  if (!response.ok) return { ok: false, formErrors: ['Could not send the form'] };
+  return { ok: true };
 }
 </script>
 
