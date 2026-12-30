@@ -1,5 +1,11 @@
 # @formhaus/react
 
+## 1.12.2
+
+### Patch Changes
+
+- Dynamic options ignored a reload that changed only `disabled` or `description`.
+
 ## 1.12.1
 
 No changes in this release.
