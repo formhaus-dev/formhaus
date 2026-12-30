@@ -35,11 +35,11 @@ importers:
         specifier: 6.44.3
         version: 6.44.3
       '@formhaus/core':
-        specifier: ^1.12.1
-        version: 1.12.1
+        specifier: ^1.12.2
+        version: 1.12.2
       '@formhaus/vue':
-        specifier: ^1.12.1
-        version: 1.12.1(@formhaus/core@1.12.1)(vue@3.5.47)
+        specifier: ^1.12.2
+        version: 1.12.2(@formhaus/core@1.12.2)(vue@3.5.47)
       '@lezer/highlight':
         specifier: 1.2.5
         version: 1.2.5
@@ -529,15 +529,15 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@formhaus/core@1.12.1':
-    resolution: {integrity: sha512-fWuiVU1qY4QoOrTQ0j9vwFJObXMtepMiGQnE06JGO2V8rHRq3/56BAWaOJmu4y7403HdY4okj6YpZd5yThpTOQ==}
+  '@formhaus/core@1.12.2':
+    resolution: {integrity: sha512-nUxXksN3PDbykO7xozLzwy0h2i/lr/WgzEDZGjP1tbVGoBiyiAQhyesPnCAoMdT/P7LFrchF/EXgD9JAUKwyLg==}
     engines: {node: '>=22.12'}
 
-  '@formhaus/vue@1.12.1':
-    resolution: {integrity: sha512-ylWwsLs0o+r5IF+fv5I071Fxo/1Ez4rnv6gLZh4sdbvHfpziqY/tDqRTypY9lY846nTraGpsjaoZReFMytn6SA==}
+  '@formhaus/vue@1.12.2':
+    resolution: {integrity: sha512-oAB3niDVdp50k0oFMtiqi4a3IsFaZRoWmCLfFv0MCQzfOnph5u4YSvm/uWDnDfuExuYtVZBlxkXIZ+5MKAHLGg==}
     engines: {node: '>=22.12'}
     peerDependencies:
-      '@formhaus/core': ~1.12.1
+      '@formhaus/core': ~1.12.2
       vue: ^3.3.3
 
   '@iconify-json/simple-icons@1.2.76':
@@ -1965,11 +1965,11 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@formhaus/core@1.12.1': {}
+  '@formhaus/core@1.12.2': {}
 
-  '@formhaus/vue@1.12.1(@formhaus/core@1.12.1)(vue@3.5.47)':
+  '@formhaus/vue@1.12.2(@formhaus/core@1.12.2)(vue@3.5.47)':
     dependencies:
-      '@formhaus/core': 1.12.1
+      '@formhaus/core': 1.12.2
       vue: 3.5.47
 
   '@iconify-json/simple-icons@1.2.76':
