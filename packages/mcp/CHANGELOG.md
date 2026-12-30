@@ -1,5 +1,11 @@
 # @formhaus/mcp
 
+## 0.15.4
+
+### Patch Changes
+
+- Requires `@formhaus/core` 1.12.2.
+
 ## 0.15.3
 
 ### Patch Changes

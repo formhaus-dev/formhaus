@@ -1,5 +1,13 @@
 # @formhaus/core
 
+## 1.12.2
+
+### Patch Changes
+
+- Static HTML forms did not post a stored answer whose option was disabled.
+- `parseFormData()` counted a posted line break as two characters, so `maxLength` rejected text the browser accepted.
+- Dynamic options ignored a reload that changed only `disabled` or `description`.
+
 ## 1.12.1
 
 ### Patch Changes

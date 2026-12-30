@@ -1,5 +1,12 @@
 # @formhaus/vue
 
+## 1.12.2
+
+### Patch Changes
+
+- A server-rendered select without a placeholder showed the first option as chosen while the value was empty.
+- Dynamic options ignored a reload that changed only `disabled` or `description`.
+
 ## 1.12.1
 
 No changes in this release.
